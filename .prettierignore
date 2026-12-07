@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.next
+pnpm-lock.yaml
+infra/.data
+**/.venv
+**/__pycache__
+**/*.egg-info
+.git

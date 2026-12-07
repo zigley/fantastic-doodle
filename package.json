@@ -1,0 +1,41 @@
+{
+  "name": "market-research-desk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted, evidence-first U.S. equities market-research desk. Research-only and paper-trading-only in phase one.",
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "pnpm -r --if-present typecheck && tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:python": "python -m pytest --import-mode=importlib services/market-engine/tests services/sec-ingestor/tests -q",
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "dev": "pnpm --filter @mrd/api dev",
+    "dev:api": "pnpm --filter @mrd/api dev",
+    "dev:worker": "pnpm --filter @mrd/worker dev",
+    "dev:web": "pnpm --filter @mrd/web dev",
+    "db:migrate": "pnpm --filter @mrd/db migrate",
+    "db:generate": "pnpm --filter @mrd/db generate",
+    "infra:up": "docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml --profile dev up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml --profile dev down",
+    "infra:ps": "docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml --profile dev ps",
+    "infra:logs": "docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml --profile dev logs --tail=100",
+    "infra:prod:up": "docker compose -f infra/docker-compose.yml --profile production up -d",
+    "infra:prod:down": "docker compose -f infra/docker-compose.yml --profile production down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.2",
+    "eslint": "^10.10.0",
+    "prettier": "^3.9.6",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.70.0",
+    "vitest": "^5.0.0"
+  }
+}

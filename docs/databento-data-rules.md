@@ -1,0 +1,6 @@
+# Databento data rules
+
+1. **EQUS.MINI `ohlcv-1d` is all-hours.** Each daily bar covers 4:00 AM to 8:00 PM ET. Its open is a premarket print and its close is an after-hours print. Never use it as a session open or close for grading or backtests. Build regular-session prices from `ohlcv-1m`: open is the first bar at or after 9:30 ET, close is the last bar before 16:00 ET (13:00 ET on early-close days). The closing-auction print is approximated by the 15:59 bar close; that approximation is not verified against the official close. Evidence: `scripts/databento_rescore/verify_daily_bar.py` and `docs/databento-rescore.md`.
+2. **Guard.** `tests/databento-all-hours-guard.test.ts` fails when tracked source mentions both `EQUS.MINI` and `ohlcv-1d` without a `databento-allow-all-hours-daily: <reason>` marker. Use the marker only for uses that do not need session prices (for example, volume totals), and say why.
+3. **Cost.** Every pull must call `metadata.get_cost` first and stay inside the guard on the Mini (`data/databento/dbt.py`: $5 per pull, $25 total since 2026-12-06).
+4. **Live grading does not need Databento.** `grade-picks` uses the desk's stored Alpaca daily bars. Against Databento regular-session bars it agreed on day-1 direction for 95.5% of picks and on day-5 for 98.8%, with return correlation 0.989.

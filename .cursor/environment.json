@@ -1,0 +1,13 @@
+{
+  "name": "Market Research Desk",
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "api",
+      "command": "bash .cursor/start.sh && ENABLE_DEV_FIXTURES=true pnpm dev:api",
+      "description": "Fastify research API on http://127.0.0.1:3001 (research-only, dev fixtures enabled). Ensures Postgres + Redis and migrations are up (idempotent) before starting."
+    }
+  ],
+  "ports": [{ "name": "api", "port": 3001 }]
+}

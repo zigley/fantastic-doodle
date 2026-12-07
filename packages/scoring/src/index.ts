@@ -1,0 +1,182 @@
+export const PACKAGE_NAME = "@mrd/scoring" as const;
+
+export {
+  CRASH_SCORE_WEIGHTS,
+  DEFAULT_MIN_AVG_DOLLAR_VOLUME_20D_USD,
+  DEFAULT_MIN_PRICE_USD,
+  DEFAULT_MIN_REWARD_RISK,
+  DEFAULT_MIN_VALIDATION_AGREEMENT,
+  LONG_SCORE_WEIGHTS,
+  VALIDATION_AGENTS,
+  computeCrashScore,
+  computeLongScore,
+  computePositionSize,
+  computeRewardRisk,
+  isMissingScore,
+  type CrashScoreInputs,
+  type LongScoreInputs,
+  type PositionSizeInputs,
+  type PositionSizeResult,
+  type RewardRiskInputs,
+  type RewardRiskResult,
+  type ScoreResult,
+  type ScoreValue,
+} from "./formulas.js";
+
+export {
+  PICK_OUTCOME_STATUSES,
+  averageMeasuredReturnPct,
+  barsAfterCutoff,
+  entryReferencePrice,
+  measurePickOutcome,
+  normalizeClassification,
+  pickCutoffUtc,
+  pickIntent,
+  summarizePickOutcomes,
+  type DailyBarSnapshot,
+  type PickIntent,
+  type PickOutcome,
+  type PickOutcomeStatus,
+  type PickOutcomeSummary,
+} from "./pick-outcome.js";
+
+export {
+  applySetupWeights,
+  explainWeightAdjustment,
+  DEFAULT_SETUP_WEIGHTS,
+  type SetupWeightConfig,
+} from "./setup-weights.js";
+
+export {
+  DEFAULT_PAPER_NOTIONAL,
+  buildPaperPerformance,
+  paperSide,
+  signedPaperReturnPct,
+  type PaperEquityPoint,
+  type PaperHorizon,
+  type PaperHorizonResult,
+  type PaperLeg,
+} from "./paper-performance.js";
+
+export {
+  EDGE_SCORE_MIN,
+  MIN_SETUP_EDGE_SAMPLE,
+  WEAK_SCORE_MAX,
+  scoreSetupEdge,
+  type SetupEdge,
+  type SetupEdgePosture,
+  type SetupEdgeStats,
+} from "./setup-edge.js";
+
+export {
+  REPEAT_CATALYST_LOOKBACK_CALENDAR_DAYS,
+  findRepeatCatalysts,
+  parseSectorScoutSighting,
+  repeatCatalystLookbackStart,
+  type CatalystSighting,
+  type PriorCatalystAlert,
+  type RepeatCatalystHit,
+  type RepeatCatalystReason,
+  type SectorScoutReportRow,
+} from "./repeat-catalyst.js";
+export { closeToCloseChangePct } from "./price-change.js";
+
+export {
+  DIGEST_NOTABLE_MOVE_PCT,
+  DIGEST_SETUP_ROLLING_DAYS,
+  DIGEST_TOP_MOVERS,
+  DIGEST_TOP_PICKS,
+  DIGEST_TOP_SETUPS,
+  MORNING_DIGEST_CACHE_KEY,
+  MORNING_DIGEST_CACHE_TTL_SECONDS,
+  assembleMorningDigest,
+  type DigestBarInput,
+  type DigestCandidateInput,
+  type DigestNewsInput,
+  type DigestSetupInput,
+  type DigestWatchlistInput,
+  type MorningDigestBody,
+  type MorningDigestParts,
+} from "./morning-digest.js";
+export {
+  ACCURACY_THIN_SAMPLE,
+  BENCHMARK_SYMBOLS,
+  SECTOR_BENCHMARK_ETF,
+  benchmarkForSector,
+  buildAccuracyReport,
+  dedupePicks,
+  excessReturnPct,
+  makeRate,
+  pickKey,
+  summarizeGroup,
+  summarizeHorizon,
+  wilsonInterval,
+  type AccuracyPickRow,
+  type AccuracyReport,
+  type GroupSummary,
+  type HorizonSummary,
+  type Rate,
+} from "./accuracy.js";
+
+export {
+  SMALL_GAP_FORWARD_START_ET,
+  SMALL_GAP_MIN_BUCKET_PICKS,
+  SMALL_GAP_MIN_FORWARD_DAYS,
+  SMALL_GAP_REVIEW_FROM_ET,
+  SMALL_GAP_THRESHOLD_PCT,
+  SMALL_GAP_WINDOW_END_ET,
+  SUSPECT_GAP_PCT,
+  buildSmallGapReport,
+  entryGapPct,
+  isSmallGap,
+  rateDifference,
+  type BucketSummary,
+  type RateDifference,
+  type SmallGapPickRow,
+  type SmallGapReport,
+  type SmallGapWindow,
+} from "./small-gap.js";
+
+export {
+  TRAILING_STOP_ATR_FLOOR,
+  TRAILING_STOP_ATR_LOOKBACK,
+  TRAILING_STOP_DEFAULTS,
+  computeAtrFraction,
+  evaluateTrailingStop,
+  parseTrailingStopEnabled,
+  readTrailingStopConfig,
+  type RiskExit,
+  type RiskExitReason,
+  type StopBar,
+  type TrailingStopConfig,
+  type TrailingStopEnv,
+} from "./trailing-stop.js";
+
+export {
+  DEFAULT_STALE_SCORE_HAIRCUT,
+  EARNINGS_ANCHOR_LOOKBACK_DAYS,
+  MAX_STALE_SCORE_HAIRCUT,
+  applyScoreHaircut,
+  eventSessionET,
+  formatCatalystAgeLabel,
+  freshnessForSessions,
+  headlineMentionsCompany,
+  isEarningsLikeCatalyst,
+  isEarningsReleaseHeadline,
+  isPrimarySourceUrl,
+  isRecapSource,
+  pickEarningsAnchor,
+  pickSessionET,
+  readCatalystAge,
+  resolveStaleScoreHaircut,
+  sessionsBetween,
+  staleHaircutFraction,
+  validateCatalystAge,
+  type CatalystAgeInput,
+  type CatalystAgeResult,
+  type CatalystAnchor,
+  type CatalystEventBasis,
+  type CatalystFreshness,
+  type StoredCatalystAge,
+} from "./catalyst-age.js";
+

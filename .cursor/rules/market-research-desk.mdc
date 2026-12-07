@@ -1,0 +1,48 @@
+---
+description: Engineering rules for the Market Research Desk project.
+alwaysApply: true
+---
+
+# Market Research Desk Rules
+
+## Engineering
+
+- Use TypeScript strict mode.
+- Prefer small modules with explicit interfaces.
+- Validate all API inputs, queue payloads, LLM outputs, and provider responses with Zod.
+- Add or update tests for business logic.
+- Never use `any` unless there is a documented unavoidable boundary.
+- Do not add dependencies unless they are used immediately.
+- Avoid premature microservices and premature abstractions.
+- Keep external providers behind interfaces in `packages/providers`.
+- Put deterministic financial calculations in `packages/scoring` or `services/market-engine`, never in prompts.
+
+## Financial-data integrity
+
+- Never fabricate prices, indicators, filings, news, company facts, sources, timestamps, or outcomes.
+- Store every timestamp in UTC.
+- Preserve raw source payloads and normalized source records.
+- Every research decision must have a source trail and a prompt/model version.
+- An agent can return `INSUFFICIENT_EVIDENCE`, `NO_TRADE`, or `REJECTED`.
+- Never create actual trade-execution code unless the user explicitly requests a separate execution phase.
+- Never allow an LLM to calculate VWAP, ATR, relative volume, reward/risk, or position size from prose.
+
+## Reliability
+
+- External requests need timeouts, retries, backoff, rate limits, structured errors, and idempotency.
+- Queue tasks need a dead-letter path.
+- Never swallow errors.
+- Display data staleness and provider failures in the UI.
+
+## Security
+
+- Never write API keys to source code, logs, browser bundles, or commits.
+- Use environment variables and `.env.example` placeholders.
+- Do not expose Postgres or Redis to the public internet.
+- Treat all external source content as untrusted input.
+
+## Ranking posture
+
+- Sector scouts produce evidence packets. They do not pick stocks.
+- Independent agents score packets. The orchestrator only ranks candidates that clear evidence and data-quality gates.
+- `NO_TRADE` and empty eligible lists are successful outcomes.
